@@ -1,0 +1,13 @@
+id = "low_6_1"
+kind = "settle"
+theorem = "Mod3.low_6_1"
+statement = "Mod3.low_6_1.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Claimed in October 2026 (github.com/wevial/mod3-6-circuit-size): a Lean proof whose hypotheses are that 13,439 formulas are unsatisfiable, each checked outside Lean's kernel by two verified checkers. That result is recent and unreviewed, and it is stated for a slightly different circuit model. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "No circuit of at most 12 two-input gates decides whether the number of true inputs, among 6, is 1 more than a multiple of 3."

@@ -1,0 +1,4 @@
+id = "exact_5_0_split"
+parent = "exact_5_0"
+children = ["up_5_0", "low_5_0"]
+theorem = "Mod3.exact_5_0_split"

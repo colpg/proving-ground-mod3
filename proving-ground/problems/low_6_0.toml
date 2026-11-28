@@ -1,0 +1,13 @@
+id = "low_6_0"
+kind = "settle"
+theorem = "Mod3.low_6_0"
+statement = "Mod3.low_6_0.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Follows from the step lemma and a lower bound one input below; this goal has a cut that says so. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "No circuit of at most 11 two-input gates decides whether the number of true inputs, among 6, is a multiple of 3."

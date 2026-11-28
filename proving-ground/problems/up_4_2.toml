@@ -1,0 +1,13 @@
+id = "up_4_2"
+kind = "construct"
+theorem = "Mod3.up_4_2"
+statement = "Mod3.up_4_2.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "confirmed"
+note = "An answer gives the gate list and the wire to read; the kernel evaluates the circuit on all 16 inputs. A wire that does not exist reads false, and every gate counts. The maintainer holds a circuit of this size and has not published it; judging it took 16 seconds on the maintainer's machine."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "Some circuit of at most 6 two-input gates decides whether the number of true inputs, among 4, is 2 more than a multiple of 3."

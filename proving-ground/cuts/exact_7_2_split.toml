@@ -1,0 +1,4 @@
+id = "exact_7_2_split"
+parent = "exact_7_2"
+children = ["up_7_2", "low_7_2"]
+theorem = "Mod3.exact_7_2_split"

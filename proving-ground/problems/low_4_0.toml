@@ -1,0 +1,13 @@
+id = "low_4_0"
+kind = "settle"
+theorem = "Mod3.low_4_0"
+statement = "Mod3.low_4_0.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Known by exhaustive computer search (Knuth). The search is far too large for the kernel to repeat naively. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "No circuit of at most 6 two-input gates decides whether the number of true inputs, among 4, is a multiple of 3."

@@ -1,0 +1,13 @@
+id = "mid_7_1"
+kind = "settle"
+theorem = "Mod3.mid_7_1"
+statement = "Mod3.mid_7_1.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Weaker than Knuth's conjecture for this case by one gate. Follows from the step lemma and a six-input lower bound; this goal has a cut that says so. With it, the open question for this case is whether the answer is 15 or 16."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "No circuit of at most 14 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3."

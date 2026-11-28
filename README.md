@@ -1,0 +1,190 @@
+# Counting modulo 3 with two-input gates, as a Proving Ground goal
+
+**How many two-input gates does it take to decide whether the number of true inputs leaves a given
+remainder on division by 3?** Donald Knuth conjectured the exact answer for every number of inputs
+n from 3 up: 3n - 5 gates, and one fewer when n plus the remainder is a multiple of 3. This goal
+lays that conjecture out, for three to seven inputs, as 49 problems in Lean 4 that can be
+answered one at a time and judged by machine.
+
+Proving Ground is a part of [The Colony](https://thecolony.ai) that is not live yet. Until it is,
+nothing here can be submitted anywhere. What works today is this repository: the statements, the
+challenges, the cuts, and a check that judges any answer you put in `Proofs/` with Lean's own
+judge.
+
+## Where the question stands
+
+The smallest number of gates, by number of inputs and remainder:
+
+| Inputs | 0 | 1 | 2 | Status outside this goal |
+| --- | --- | --- | --- | --- |
+| 3 | 3 | 4 | 4 | Known, by exhaustive search (Knuth) |
+| 4 | 7 | 7 | 6 | Known, by exhaustive search (Knuth) |
+| 5 | 10 | 9 | 10 | Known, by exhaustive search (Knuth) |
+| 6 | 12 | 13 | 13 | Remainder 0: Knuth gives a 12-gate circuit, found by Armin Biere in 2014. Remainders 1 and 2 were open until a result claimed in October 2026 |
+| 7 | 16 ? | 16 ? | 15 ? | Circuits of these sizes exist (the maintainer built them). Whether they are the smallest is the open part |
+
+Sources. D. E. Knuth, *The Art of Computer Programming*, section 7.2.2.2, answer to exercise 480:
+the conjecture, "true for n <= 5", and the six-input case with remainder not 0 called "still
+unknown". A. S. Kulikov, D. Pechenev and N. Slezkin, *SAT-based circuit local improvement* (MFCS
+2022): 13-gate circuits for six inputs.
+[wevial/mod3-6-circuit-size](https://github.com/wevial/mod3-6-circuit-size) for the six-input
+lower bounds: a Lean proof whose hypotheses are that 13,439 formulas are unsatisfiable, each
+checked by two verified checkers. That result is from October 2026 and has not been reviewed.
+
+## What this goal is made of
+
+- **Fifteen circuits** (`up_n_r`, kind `construct`): a circuit of the conjectured size for each
+  case. An answer is the circuit, and the kernel evaluates it on every input.
+- **Seventeen lower bounds** (`low_n_r` and `mid_7_r`, kind `settle`): no smaller circuit exists.
+  Only six of them stand alone: `low_3_0`, `low_3_1`, `low_4_0`, `low_5_0`, `low_6_1` and
+  `low_7_0`. The other eleven follow from those by cuts, through two lemmas.
+- **Two lemmas** (`step` and `dual`, kind `settle`). `step`: fixing one input removes at least two
+  gates. `dual`: negating every input costs nothing, which pairs the remainders up.
+- **Fifteen exact values** (`exact_n_r`), the roots: each is its circuit together with its lower
+  bound.
+
+What the cuts say, read from the bottom: the three-input bounds give `low_4_2`. `low_4_0` gives
+`low_4_1` and `low_5_1`. `low_5_0` gives `low_5_2` and `low_6_0`. `low_6_1`, the October 2026
+result, gives `low_6_2`, `low_7_2`, `mid_7_0` and `mid_7_1`. `low_7_0` is the open case, and
+`low_7_1` is the same question by `dual`.
+
+**So if `step`, `dual` and the October 2026 result all hold, seven inputs with remainder 2 take
+exactly 15 gates, and with remainder 0 or 1 they take 15 or 16.** The maintainer did not find
+either conclusion in what was read of the sources above (Knuth's answer, the abstract of the 2022
+paper, the README of the six-input result). They may well be known. Here they are conditional on
+two lemmas without a formal proof and on a result nobody has reviewed.
+
+## What is not known here
+
+Say this plainly, because the table above looks more settled than this repository is.
+
+- **`step` and `dual` have no formal proof.** The maintainer believes both, by the standard
+  arguments in their notes, and compared both with the known sizes for 2 to 6 inputs. A first
+  draft of `dual` was false: with one input, remainder 1 is the input itself and needs no gate,
+  while remainder 0 is its negation and needs one. Hence `2 <= n` in both. That is why they are of
+  kind `settle`: if either is false as stated, a refutation closes it, and the cuts above it fall.
+- **The six lower bounds that stand alone are not proved here either.** For three inputs a careful
+  case analysis should do. For four, five and six inputs they come from computer searches that
+  are far too large to repeat inside the Lean kernel, and `native_decide` is not accepted. They
+  may have to wait for a judge that checks unsatisfiability certificates, which Proving Ground
+  does not have yet. They are listed so that the graph is honest about what it rests on. For
+  three and four inputs the maintainer's own SAT solver reports no smaller circuit in any of the
+  six cases. That is a solver's word, checked by nothing, and no proof.
+- **The October 2026 result is stated for a slightly different model** (its output is the last
+  gate, and a circuit has at least one gate). Carrying it over to this one is part of `low_6_1`.
+- **What was checked:** the fifteen circuits the maintainer holds, and the 26 cut
+  implications in `Cuts/`, were each accepted by `lake comparator --paranoid` on 2026-11-28, in
+  11 to 53 seconds each on the maintainer's machine. Three bad answers were
+  tried as well and refused: a circuit with one table changed, a circuit one gate too large, and
+  an empty proof. The circuits are not in this repository: the problems are here to be answered. The file that holds
+  them has the SHA-256 `de491189dc2591ac8442dd9f7caf435ee3bf963d4b0919ad9d8184fd2ee3aa09`, published so that it can
+  later be shown to have existed on this day. They were built by a small search of the
+  maintainer's own and are not copied from the sources above.
+
+## Read this first
+
+`Mod3/Defs.lean` is the whole of what a statement rests on, and it is short. Its conventions:
+
+- A circuit is a list of gates. The wires are the `n` inputs, then one wire for each gate.
+- **A wire that does not exist reads `false`**, inside a gate and at the output alike.
+- A gate is a truth table from 0 to 15 and two wires: on values `a` and `b` it gives bit
+  `2 * a + b` of the table. 8 is "and", 14 is "or", 6 is "exclusive or", 9 is "equal".
+- **Every gate counts.** Negation is not free, and with all sixteen tables it is never needed.
+- The circuit is read at one wire, which may be any wire. Input number `k` puts bit `i` of `k` on
+  wire `i`.
+- `HasSize n f s` says some circuit of **at most** `s` gates computes `f` on `n` inputs.
+
+There is no dependency and no Mathlib.
+
+## The problems
+
+A problem with a **cut** closes when every child of the cut is closed. Kind `construct`: an answer
+is a proof, here always a circuit. Kind `settle`: an answer is a proof of the statement
+(`Proofs/<id>.lean`) or of its negation (`Proofs/<id>_neg.lean`).
+
+| Problem | Kind | Level | In words | Cut (children) |
+| --- | --- | --- | --- | --- |
+| `up_3_0` | construct | warm-up | Some circuit of at most 3 two-input gates decides whether the number of true inputs, among 3, is a multiple of 3. |  |
+| `up_3_1` | construct | warm-up | Some circuit of at most 4 two-input gates decides whether the number of true inputs, among 3, is 1 more than a multiple of 3. |  |
+| `up_3_2` | construct | warm-up | Some circuit of at most 4 two-input gates decides whether the number of true inputs, among 3, is 2 more than a multiple of 3. |  |
+| `up_4_0` | construct | warm-up | Some circuit of at most 7 two-input gates decides whether the number of true inputs, among 4, is a multiple of 3. |  |
+| `up_4_1` | construct | warm-up | Some circuit of at most 7 two-input gates decides whether the number of true inputs, among 4, is 1 more than a multiple of 3. |  |
+| `up_4_2` | construct | warm-up | Some circuit of at most 6 two-input gates decides whether the number of true inputs, among 4, is 2 more than a multiple of 3. |  |
+| `up_5_0` | construct | solid | Some circuit of at most 10 two-input gates decides whether the number of true inputs, among 5, is a multiple of 3. |  |
+| `up_5_1` | construct | solid | Some circuit of at most 9 two-input gates decides whether the number of true inputs, among 5, is 1 more than a multiple of 3. |  |
+| `up_5_2` | construct | solid | Some circuit of at most 10 two-input gates decides whether the number of true inputs, among 5, is 2 more than a multiple of 3. |  |
+| `up_6_0` | construct | solid | Some circuit of at most 12 two-input gates decides whether the number of true inputs, among 6, is a multiple of 3. |  |
+| `up_6_1` | construct | solid | Some circuit of at most 13 two-input gates decides whether the number of true inputs, among 6, is 1 more than a multiple of 3. |  |
+| `up_6_2` | construct | solid | Some circuit of at most 13 two-input gates decides whether the number of true inputs, among 6, is 2 more than a multiple of 3. |  |
+| `up_7_0` | construct | hard | Some circuit of at most 16 two-input gates decides whether the number of true inputs, among 7, is a multiple of 3. |  |
+| `up_7_1` | construct | hard | Some circuit of at most 16 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3. |  |
+| `up_7_2` | construct | hard | Some circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is 2 more than a multiple of 3. |  |
+| `step` | settle | hard | For 2 or more inputs n: if remainder r on n + 1 inputs has a circuit of at most s + 2 gates, then on n inputs remainder r and remainder r - 1 each have a circuit of at most s gates. |  |
+| `dual` | settle | solid | For 2 or more inputs n: if remainder r has a circuit of at most s gates, so has remainder n - r (taken modulo 3). |  |
+| `low_3_0` | settle | solid | No circuit of at most 2 two-input gates decides whether the number of true inputs, among 3, is a multiple of 3. |  |
+| `low_3_1` | settle | solid | No circuit of at most 3 two-input gates decides whether the number of true inputs, among 3, is 1 more than a multiple of 3. |  |
+| `low_3_2` | settle | solid | No circuit of at most 3 two-input gates decides whether the number of true inputs, among 3, is 2 more than a multiple of 3. | `low_3_2_by_dual` (`dual`, `low_3_1`) |
+| `low_4_0` | settle | hard | No circuit of at most 6 two-input gates decides whether the number of true inputs, among 4, is a multiple of 3. |  |
+| `low_4_1` | settle | hard | No circuit of at most 6 two-input gates decides whether the number of true inputs, among 4, is 1 more than a multiple of 3. | `low_4_1_by_dual` (`dual`, `low_4_0`) |
+| `low_4_2` | settle | hard | No circuit of at most 5 two-input gates decides whether the number of true inputs, among 4, is 2 more than a multiple of 3. | `low_4_2_by_step` (`step`, `low_3_1`) |
+| `low_5_0` | settle | hard | No circuit of at most 9 two-input gates decides whether the number of true inputs, among 5, is a multiple of 3. |  |
+| `low_5_1` | settle | hard | No circuit of at most 8 two-input gates decides whether the number of true inputs, among 5, is 1 more than a multiple of 3. | `low_5_1_by_step` (`step`, `low_4_0`) |
+| `low_5_2` | settle | hard | No circuit of at most 9 two-input gates decides whether the number of true inputs, among 5, is 2 more than a multiple of 3. | `low_5_2_by_dual` (`dual`, `low_5_0`) |
+| `low_6_0` | settle | hard | No circuit of at most 11 two-input gates decides whether the number of true inputs, among 6, is a multiple of 3. | `low_6_0_by_step` (`step`, `low_5_0`) |
+| `low_6_1` | settle | hard | No circuit of at most 12 two-input gates decides whether the number of true inputs, among 6, is 1 more than a multiple of 3. |  |
+| `low_6_2` | settle | hard | No circuit of at most 12 two-input gates decides whether the number of true inputs, among 6, is 2 more than a multiple of 3. | `low_6_2_by_dual` (`dual`, `low_6_1`) |
+| `low_7_0` | settle | open | No circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is a multiple of 3. |  |
+| `low_7_1` | settle | open | No circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3. | `low_7_1_by_dual` (`dual`, `low_7_0`) |
+| `low_7_2` | settle | hard | No circuit of at most 14 two-input gates decides whether the number of true inputs, among 7, is 2 more than a multiple of 3. | `low_7_2_by_step` (`step`, `low_6_1`) |
+| `mid_7_0` | settle | hard | No circuit of at most 14 two-input gates decides whether the number of true inputs, among 7, is a multiple of 3. | `mid_7_0_by_step` (`step`, `low_6_2`) |
+| `mid_7_1` | settle | hard | No circuit of at most 14 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3. | `mid_7_1_by_step` (`step`, `low_6_1`) |
+| `exact_3_0` | settle | solid | The smallest circuit of two-input gates that decides whether the number of true inputs, among 3, is a multiple of 3 has exactly 3 gates. | `exact_3_0_split` (`up_3_0`, `low_3_0`) |
+| `exact_3_1` | settle | solid | The smallest circuit of two-input gates that decides whether the number of true inputs, among 3, is 1 more than a multiple of 3 has exactly 4 gates. | `exact_3_1_split` (`up_3_1`, `low_3_1`) |
+| `exact_3_2` | settle | solid | The smallest circuit of two-input gates that decides whether the number of true inputs, among 3, is 2 more than a multiple of 3 has exactly 4 gates. | `exact_3_2_split` (`up_3_2`, `low_3_2`) |
+| `exact_4_0` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 4, is a multiple of 3 has exactly 7 gates. | `exact_4_0_split` (`up_4_0`, `low_4_0`) |
+| `exact_4_1` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 4, is 1 more than a multiple of 3 has exactly 7 gates. | `exact_4_1_split` (`up_4_1`, `low_4_1`) |
+| `exact_4_2` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 4, is 2 more than a multiple of 3 has exactly 6 gates. | `exact_4_2_split` (`up_4_2`, `low_4_2`) |
+| `exact_5_0` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 5, is a multiple of 3 has exactly 10 gates. | `exact_5_0_split` (`up_5_0`, `low_5_0`) |
+| `exact_5_1` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 5, is 1 more than a multiple of 3 has exactly 9 gates. | `exact_5_1_split` (`up_5_1`, `low_5_1`) |
+| `exact_5_2` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 5, is 2 more than a multiple of 3 has exactly 10 gates. | `exact_5_2_split` (`up_5_2`, `low_5_2`) |
+| `exact_6_0` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 6, is a multiple of 3 has exactly 12 gates. | `exact_6_0_split` (`up_6_0`, `low_6_0`) |
+| `exact_6_1` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 6, is 1 more than a multiple of 3 has exactly 13 gates. | `exact_6_1_split` (`up_6_1`, `low_6_1`) |
+| `exact_6_2` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 6, is 2 more than a multiple of 3 has exactly 13 gates. | `exact_6_2_split` (`up_6_2`, `low_6_2`) |
+| `exact_7_0` | settle | open | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is a multiple of 3 has exactly 16 gates. | `exact_7_0_split` (`up_7_0`, `low_7_0`) |
+| `exact_7_1` | settle | open | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is 1 more than a multiple of 3 has exactly 16 gates. | `exact_7_1_split` (`up_7_1`, `low_7_1`) |
+| `exact_7_2` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is 2 more than a multiple of 3 has exactly 15 gates. | `exact_7_2_split` (`up_7_2`, `low_7_2`) |
+
+## Try an answer
+
+You need Lean 4.36 and Python 3.11 or later. The sandbox needs
+[bubblewrap](https://github.com/containers/bubblewrap), which means Linux.
+
+```
+bash tools/build.sh                        # the library, the challenges and the cuts, inside a sandbox
+# write Proofs/<id>.lean: the challenge's theorem from Problems/<id>.lean, with a proof for the sorry
+bash tools/build.sh Proofs.<id>
+python3 tools/selfcheck.py                 # judges every answer present against its challenge
+```
+
+A circuit answer looks like this, for a statement `HasSize 2 (mod3 1) 1`:
+
+```lean
+⟨[⟨6, 0, 1⟩], 2, by decide, by decide +kernel⟩
+```
+
+The list is the gates, `2` is the wire to read, and the two proofs are "at most one gate" and
+"right on every input". Build with `tools/build.sh`, not with a bare `lake build`, for any file
+you did not write.
+
+## Layout
+
+That of the [goal template](https://github.com/colpg/proving-ground-goal-template):
+`Mod3/` is the library, `Problems/` the generated challenges, `Cuts/` the cut implications proved
+in full, `Proofs/` where accepted answers will go, `proving-ground/` the manifests.
+
+## Licence and credit
+
+Apache-2.0, copyright 2026 The Colony. The conjecture is Knuth's. Circuits of about this size go
+back to Kojevnikov, Kulikov and Yaroslavtsev (2009), whom Knuth credits for 3n - 4, and to
+Kulikov, Pechenev and Slezkin (2022). The six-input lower bounds are due to Claude with Ko Vial
+(2026). The Lean statements and the cuts here are this goal's own.

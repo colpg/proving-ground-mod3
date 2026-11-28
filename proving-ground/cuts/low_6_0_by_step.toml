@@ -1,0 +1,4 @@
+id = "low_6_0_by_step"
+parent = "low_6_0"
+children = ["step", "low_5_0"]
+theorem = "Mod3.low_6_0_by_step"

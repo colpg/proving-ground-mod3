@@ -1,0 +1,13 @@
+id = "exact_4_1"
+kind = "settle"
+theorem = "Mod3.exact_4_1"
+statement = "Mod3.exact_4_1.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "It has a cut into the circuit and the lower bound. Knuth's conjectured value for this case."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "The smallest circuit of two-input gates that decides whether the number of true inputs, among 4, is 1 more than a multiple of 3 has exactly 7 gates."

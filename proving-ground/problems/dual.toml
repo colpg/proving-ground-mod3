@@ -1,0 +1,13 @@
+id = "dual"
+kind = "settle"
+theorem = "Mod3.dual"
+statement = "Mod3.dual.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "The argument: a gate that reads an input can read its negation at no cost by permuting its truth table. The maintainer believes the statement and has NO formal proof of it. It was compared with the known sizes for 2 to 6 inputs and contradicts none. If it is false as stated, a refutation closes it."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "For 2 or more inputs n: if remainder r has a circuit of at most s gates, so has remainder n - r (taken modulo 3)."

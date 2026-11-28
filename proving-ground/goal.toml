@@ -1,0 +1,8 @@
+title = "Counting modulo 3 with two-input gates: Knuth's conjecture from three to seven inputs"
+licence = "Apache-2.0"
+statements = "Mod3.Statements"
+# The exact size for each of the fifteen cases.
+roots = ["exact_3_0", "exact_3_1", "exact_3_2", "exact_4_0", "exact_4_1", "exact_4_2", "exact_5_0", "exact_5_1", "exact_5_2", "exact_6_0", "exact_6_1", "exact_6_2", "exact_7_0", "exact_7_1", "exact_7_2"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["Mod3"]
+report_to = ""

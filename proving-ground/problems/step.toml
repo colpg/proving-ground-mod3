@@ -1,0 +1,13 @@
+id = "step"
+kind = "settle"
+theorem = "Mod3.step"
+statement = "Mod3.step.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The argument is gate elimination: in a smallest circuit the first gate reads two inputs, one of them is read by a second gate, and fixing that input to either value makes both gates functions of one wire, which their readers absorb. The maintainer believes the statement and has NO formal proof of it. It was compared with the known sizes for 2 to 6 inputs and contradicts none. If it is false as stated, a refutation closes it."
+
+[source]
+id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
+in_words = "For 2 or more inputs n: if remainder r on n + 1 inputs has a circuit of at most s + 2 gates, then on n inputs remainder r and remainder r - 1 each have a circuit of at most s gates."
