@@ -69,20 +69,38 @@ Say this plainly, because the table above looks more settled than this repositor
   `29a54e84cf153822be9916a9fbce806b131edd9c30e4a0b4ca2e5708d2520b73` (`step`). A first
   draft of `dual` was false: with one input, remainder 1 is the input itself and needs no gate,
   while remainder 0 is its negation and needs one. Hence `2 <= n` in both.
-- **The six lower bounds that stand alone are not proved here.** For three inputs a careful
-  case analysis should do. For four, five and six inputs they come from computer searches that
-  are far too large to repeat inside the Lean kernel, and `native_decide` is not accepted. They
-  may have to wait for a judge that checks unsatisfiability certificates, which Proving Ground
-  does not have yet. They are listed so that the graph is honest about what it rests on. For
-  three and four inputs the maintainer's own SAT solver reports no smaller circuit in any of the
-  six cases. That is a solver's word, checked by nothing, and no proof.
+- **Two of the six lower bounds that stand alone are proved: `low_3_0` and `low_3_1`.** The
+  maintainer proved both in Lean on 2026-11-28 (350 lines each, no dependency), and
+  `lake comparator --paranoid` accepted each. A function of three bits is a table of eight bits,
+  and the table of a gate follows from the tables of the two wires it reads. So the kernel
+  searches over tables, which does not depend on how a circuit names its wires, and a proof says
+  the search misses no circuit. No `native_decide`. The larger search, for `low_3_1`, takes
+  Lean's kernel about 8 seconds and 1.7 GB of memory, and the judge about a minute. The proofs
+  are held back like the lemmas'. Their
+  files have the SHA-256 `6ccb9ecd92544d149c9baad17c97a11fdb9a2f91485fc87ca8b6c6a38de81915` (`low_3_0`) and
+  `f67d8929af8810052a032162b964974e0373c7ecee7982e0b3ffd78145700c5e` (`low_3_1`).
+- **So four exact values close from end to end with answers the maintainer holds**, each by its
+  cuts: `exact_3_0`, `exact_3_1` and `exact_3_2` (3, 4 and 4 gates for three inputs), and
+  `exact_4_2` (6 gates for four inputs, remainder 2), which needs `step` as well. None of the
+  four is new: they are in Knuth's tables. What this adds is a proof the Lean kernel checks, in
+  this goal's circuit model.
+- **The other four lower bounds that stand alone are not proved here.** For four, five and six
+  inputs they come from computer searches that are far too large to repeat inside the Lean kernel
+  as they stand, and `native_decide` is not accepted. They may have to wait for a judge that
+  checks unsatisfiability certificates, which Proving Ground does not have yet. They are listed
+  so that the graph is honest about what it rests on. For four inputs the maintainer's own SAT
+  solver reports no smaller circuit in any of the three cases. That is a solver's word, checked
+  by nothing, and no proof.
 - **The October 2026 result is stated for a slightly different model** (its output is the last
   gate, and a circuit has at least one gate). Carrying it over to this one is part of `low_6_1`.
-- **What was checked:** the fifteen circuits the maintainer holds, and the 26 cut
-  implications in `Cuts/`, were each accepted by `lake comparator --paranoid` on 2026-11-28, in
-  11 to 53 seconds each on the maintainer's machine. Three bad answers were
-  tried as well and refused: a circuit with one table changed, a circuit one gate too large, and
-  an empty proof. The circuits are not in this repository: the problems are here to be answered. The file that holds
+- **What was checked:** the fifteen circuits the maintainer holds, the two lemmas, the two
+  three-input lower bounds, the six closing proofs that follow from those, and the 26 cut
+  implications in `Cuts/`, 51 files in all, were each accepted by
+  `lake comparator --paranoid` on 2026-11-28, in 11 to 67 seconds each on the
+  maintainer's machine. Four bad answers were
+  tried as well and refused: a circuit with one table changed, a circuit one gate too large,
+  an empty proof, and the proof of `low_3_1` with `native_decide` as its last step, which the
+  judge refused for its axiom. The circuits are not in this repository: the problems are here to be answered. The file that holds
   them has the SHA-256 `de491189dc2591ac8442dd9f7caf435ee3bf963d4b0919ad9d8184fd2ee3aa09`, published so that it can
   later be shown to have existed on this day. They were built by a small search of the
   maintainer's own and are not copied from the sources above.

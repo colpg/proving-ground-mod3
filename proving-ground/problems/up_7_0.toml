@@ -6,7 +6,7 @@ level = "hard"
 places = 2
 uses = []
 fidelity = "confirmed"
-note = "An answer gives the gate list and the wire to read; the kernel evaluates the circuit on all 128 inputs. A wire that does not exist reads false, and every gate counts. The maintainer holds a circuit of this size and has not published it; judging it took 46 seconds on the maintainer's machine."
+note = "An answer gives the gate list and the wire to read; the kernel evaluates the circuit on all 128 inputs. A wire that does not exist reads false, and every gate counts. The maintainer holds a circuit of this size and has not published it."
 
 [source]
 id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"

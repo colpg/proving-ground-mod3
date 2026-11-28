@@ -5,8 +5,8 @@ statement = "Mod3.low_3_0.Statement"
 level = "solid"
 places = 2
 uses = []
-fidelity = "unreviewed"
-note = "Known since Knuth's exhaustive tables; small enough to settle by a careful case analysis. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+fidelity = "confirmed"
+note = "Known since Knuth's exhaustive tables. The maintainer proved this in Lean on 2026-11-28: the kernel runs a search over the truth tables a circuit of that size can put on a wire, and a proof says the search misses no circuit. `lake comparator --paranoid` accepted it. The proof is held back, because the problem is here to be answered; the README gives the SHA-256 of its file. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
 
 [source]
 id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
