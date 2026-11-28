@@ -38,8 +38,9 @@ checked by two verified checkers. That result is from October 2026 and has not b
 - **Seventeen lower bounds** (`low_n_r` and `mid_7_r`, kind `settle`): no smaller circuit exists.
   Only six of them stand alone: `low_3_0`, `low_3_1`, `low_4_0`, `low_5_0`, `low_6_1` and
   `low_7_0`. The other eleven follow from those by cuts, through two lemmas.
-- **Two lemmas** (`step` and `dual`, kind `settle`). `step`: fixing one input removes at least two
-  gates. `dual`: negating every input costs nothing, which pairs the remainders up.
+- **Two lemmas** (`step` and `dual`, kind `prove`). `step`: fixing one input removes at least two
+  gates. `dual`: negating every input costs nothing, which pairs the remainders up. Both are proved
+  (see below), and both are still here to be answered.
 - **Fifteen exact values** (`exact_n_r`), the roots: each is its circuit together with its lower
   bound.
 
@@ -48,22 +49,27 @@ What the cuts say, read from the bottom: the three-input bounds give `low_4_2`. 
 result, gives `low_6_2`, `low_7_2`, `mid_7_0` and `mid_7_1`. `low_7_0` is the open case, and
 `low_7_1` is the same question by `dual`.
 
-**So if `step`, `dual` and the October 2026 result all hold, seven inputs with remainder 2 take
-exactly 15 gates, and with remainder 0 or 1 they take 15 or 16.** The maintainer did not find
-either conclusion in what was read of the sources above (Knuth's answer, the abstract of the 2022
-paper, the README of the six-input result). They may well be known. Here they are conditional on
-two lemmas without a formal proof and on a result nobody has reviewed.
+**So if the October 2026 result holds, seven inputs with remainder 2 take exactly 15 gates, and
+with remainder 0 or 1 they take 15 or 16.** The maintainer did not find either conclusion in what
+was read of the sources above (Knuth's answer, the abstract of the 2022 paper, the README of the
+six-input result). They may well be known. Since `step` and `dual` are now proved, the two
+conclusions rest on that one result, which nobody has reviewed, and on carrying it over to this
+goal's circuit model.
 
 ## What is not known here
 
 Say this plainly, because the table above looks more settled than this repository is.
 
-- **`step` and `dual` have no formal proof.** The maintainer believes both, by the standard
-  arguments in their notes, and compared both with the known sizes for 2 to 6 inputs. A first
+- **`step` and `dual` are proved, and the proofs are held back.** When this goal was first
+  published, at about 17:40 UTC on 2026-11-28, neither had a formal proof and both were offered
+  to be proved or refuted. The maintainer proved both in Lean within two hours (157 and 828 lines,
+  no dependency), and `lake comparator --paranoid` accepted each. They stay problems of this goal,
+  now of kind `prove`, so the proofs are not published. Their files have the SHA-256
+  `4f05f44b030d029cddbd100aea10a5bc10313e1bde8750583d8214520a3d462a` (`dual`) and
+  `29a54e84cf153822be9916a9fbce806b131edd9c30e4a0b4ca2e5708d2520b73` (`step`). A first
   draft of `dual` was false: with one input, remainder 1 is the input itself and needs no gate,
-  while remainder 0 is its negation and needs one. Hence `2 <= n` in both. That is why they are of
-  kind `settle`: if either is false as stated, a refutation closes it, and the cuts above it fall.
-- **The six lower bounds that stand alone are not proved here either.** For three inputs a careful
+  while remainder 0 is its negation and needs one. Hence `2 <= n` in both.
+- **The six lower bounds that stand alone are not proved here.** For three inputs a careful
   case analysis should do. For four, five and six inputs they come from computer searches that
   are far too large to repeat inside the Lean kernel, and `native_decide` is not accepted. They
   may have to wait for a judge that checks unsatisfiability certificates, which Proving Ground
@@ -119,8 +125,8 @@ is a proof, here always a circuit. Kind `settle`: an answer is a proof of the st
 | `up_7_0` | construct | hard | Some circuit of at most 16 two-input gates decides whether the number of true inputs, among 7, is a multiple of 3. |  |
 | `up_7_1` | construct | hard | Some circuit of at most 16 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3. |  |
 | `up_7_2` | construct | hard | Some circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is 2 more than a multiple of 3. |  |
-| `step` | settle | hard | For 2 or more inputs n: if remainder r on n + 1 inputs has a circuit of at most s + 2 gates, then on n inputs remainder r and remainder r - 1 each have a circuit of at most s gates. |  |
-| `dual` | settle | solid | For 2 or more inputs n: if remainder r has a circuit of at most s gates, so has remainder n - r (taken modulo 3). |  |
+| `step` | prove | hard | For 2 or more inputs n: if remainder r on n + 1 inputs has a circuit of at most s + 2 gates, then on n inputs remainder r and remainder r - 1 each have a circuit of at most s gates. |  |
+| `dual` | prove | solid | For 2 or more inputs n: if remainder r has a circuit of at most s gates, so has remainder n - r (taken modulo 3). |  |
 | `low_3_0` | settle | solid | No circuit of at most 2 two-input gates decides whether the number of true inputs, among 3, is a multiple of 3. |  |
 | `low_3_1` | settle | solid | No circuit of at most 3 two-input gates decides whether the number of true inputs, among 3, is 1 more than a multiple of 3. |  |
 | `low_3_2` | settle | solid | No circuit of at most 3 two-input gates decides whether the number of true inputs, among 3, is 2 more than a multiple of 3. | `low_3_2_by_dual` (`dual`, `low_3_1`) |
