@@ -11,8 +11,10 @@ The conventions, because they are what a prover asks first:
 * A gate's function is its truth table, a number from 0 to 15: on input values `a` and `b` the gate
   gives bit `2 * a + b` of that number. So 8 is "and", 14 is "or", 6 is "exclusive or", 1 is "nor",
   9 is "equal". Only the four low bits of the number are ever read.
-* **Every gate counts**, whatever its function. Negation is not free and not needed: with all
-  sixteen functions it can be folded into the gate that reads the wire.
+* **Every gate counts**, whatever its function. Negation is not free. Inside a circuit it needs no
+  gate of its own: with all sixteen functions it can be folded into each gate that reads the wire,
+  or into the gate that makes it. The one exception is an input negated at the output itself,
+  which takes one gate: table 3 negates a gate's first wire, and table 5 its second.
 * Input number `k` of length `n` is `bits n k`: wire `i` carries bit `i` of `k`.
 * The circuit's value is read at one wire, `out`, which may be any wire.
 -/
