@@ -6,4 +6,10 @@ roots = ["exact_3_0", "exact_3_1", "exact_3_2", "exact_4_0", "exact_4_1", "exact
 permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
 may_import = ["Mod3"]
 # Where the maintainer reports a result that was not known before.
-report_to = "An issue at https://github.com/wevial/mod3-6-circuit-size, the repository of the Lean proof of the six-input case; and D. E. Knuth, whose conjecture this is."
+# The repository of the Lean proof of the six-input case; D. E. Knuth, whose conjecture this is, and whose page
+# says how he takes reports; and the registry of Lean results that other lists of open problems read.
+report_to = [
+  { kind = "issue", address = "https://github.com/wevial/mod3-6-circuit-size" },
+  { kind = "page", address = "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" },
+  { kind = "registry", address = "https://palomar-registry.org" },
+]
