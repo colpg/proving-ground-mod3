@@ -5,7 +5,7 @@ statement = "Mod3.step.Statement"
 level = "hard"
 places = 3
 uses = []
-fidelity = "confirmed"
+fidelity = "unreviewed"
 note = "The argument is gate elimination: the first gate reads two inputs, one of them is read by a second gate, and fixing that input to either value makes both gates functions of one wire, which their readers absorb. The maintainer proved this in Lean on 2026-11-28 and `lake comparator --paranoid` accepted the proof. The proof is held back, because the problem is here to be answered; the README gives the SHA-256 of its file."
 
 [source]

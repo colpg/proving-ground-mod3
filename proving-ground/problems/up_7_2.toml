@@ -5,7 +5,7 @@ statement = "Mod3.up_7_2.Statement"
 level = "hard"
 places = 2
 uses = []
-fidelity = "confirmed"
+fidelity = "unreviewed"
 note = "An answer gives the gate list and the wire to read; the kernel evaluates the circuit on all 128 inputs. A wire that does not exist reads false, and every gate counts. The maintainer holds a circuit of this size and has not published it."
 
 [source]

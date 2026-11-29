@@ -5,7 +5,7 @@ statement = "Mod3.dual.Statement"
 level = "solid"
 places = 2
 uses = []
-fidelity = "confirmed"
+fidelity = "unreviewed"
 note = "The argument: a gate that reads an input can read its negation at no cost by permuting its truth table. The maintainer proved this in Lean on 2026-11-28 and `lake comparator --paranoid` accepted the proof. The proof is held back, because the problem is here to be answered; the README gives the SHA-256 of its file."
 
 [source]
