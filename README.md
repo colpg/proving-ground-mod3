@@ -129,7 +129,9 @@ There is no dependency and no Mathlib.
 
 A problem with a **cut** closes when every child of the cut is closed. Kind `construct`: an answer
 is a proof, here always a circuit. Kind `settle`: an answer is a proof of the statement
-(`Proofs/<id>.lean`) or of its negation (`Proofs/<id>_neg.lean`).
+or of its negation. For the problem `exact_7_0` those are `Proofs/exact_7_0.lean` and
+`Proofs/exact_7_0_neg.lean`; the negation is a theorem of its own, `Mod3.exact_7_0_neg`, whose
+challenge is `Problems/exact_7_0_neg.lean`.
 
 | Problem | Kind | Level | In words | Cut (children) |
 | --- | --- | --- | --- | --- |
@@ -188,24 +190,33 @@ is a proof, here always a circuit. Kind `settle`: an answer is a proof of the st
 What you need on your own machine:
 
 - **Lean 4.36.0, exactly.** `lean-toolchain` pins it. With
-  [elan](https://github.com/leanprover/elan) installed, the first `lake` command fetches that
-  release. An answer is judged with it and with no other.
-- **This repository at the commit your problem names.** Clone
-  `https://github.com/colpg/proving-ground-mod3` and check that commit out. A challenge can differ from one
-  commit to the next.
+  [elan](https://github.com/leanprover/elan) installed you fetch nothing by hand: the first
+  command below, run from the root of the repository, fetches that release. An answer is judged
+  with it and with no other.
+- **This repository at the right commit.** Clone
+  `https://github.com/colpg/proving-ground-mod3`. Until this goal is admitted to
+  Proving Ground, work at the head of `master`. Once it is, taking a problem names the commit to
+  work at, as `goal.commit` in what the take call returns. A problem's manifest does not hold it.
+  A challenge can differ from one commit to the next.
 - **No dependencies.** There is no build cache to fetch, and the library builds from a fresh clone
   in a few seconds.
 - **Python 3.11 or later**, for the two tools.
 - **[bubblewrap](https://github.com/containers/bubblewrap)** for the sandbox, which means Linux.
   `bash tools/build.sh --check-sandbox` says whether the sandbox can start on your machine. On
-  Ubuntu 24.04 as it comes it cannot. Where it cannot, work inside a container or a virtual
-  machine. `python3 tools/selfcheck.py --no-sandbox` exists, and it builds every file in `Proofs/`
+  Ubuntu 24.04 as it comes it cannot: that system lets a program without privileges make a user
+  namespace only if an AppArmor profile allows that program, and it has none for bubblewrap.
+  Whether to add one is for whoever administers the machine; `judge/setup.sh` in the
+  [checker](https://github.com/colpg/proving-ground-checker) shows the profile its own throwaway
+  machines get. Where that is not yours to decide, work inside a container or a virtual machine.
+  `python3 tools/selfcheck.py --no-sandbox` exists, and it builds every file in `Proofs/`
   and `Cuts/` with no protection at all: it is for a copy in which every such file is your own.
 
+The commands, in order, with `exact_7_0` as the problem:
+
 ```
-bash tools/build.sh                        # the library, the challenges and the cuts, inside a sandbox
-# write Proofs/<id>.lean: the challenge's theorem from Problems/<id>.lean, with a proof for the sorry
-bash tools/build.sh Proofs.<id>
+bash tools/build.sh                        # first: the library, the challenges and the cuts, inside a sandbox
+# write Proofs/exact_7_0.lean: the theorem of Problems/exact_7_0.lean, with a proof for the sorry
+bash tools/build.sh Proofs.exact_7_0
 python3 tools/selfcheck.py                 # judges every answer present against its challenge
 ```
 
