@@ -6,7 +6,7 @@ level = "hard"
 places = 3
 uses = []
 fidelity = "unreviewed"
-note = "The argument is gate elimination: the first gate reads two inputs, one of them is read by a second gate, and fixing that input to either value makes both gates functions of one wire, which their readers absorb. The maintainer proved this in Lean on 2026-11-28 and `lake comparator --paranoid` accepted the proof. The proof is held back, because the problem is here to be answered; the README gives the SHA-256 of its file."
+note = "The argument is gate elimination: the first gate reads two inputs, one of them is read by a second gate, and fixing that input to either value makes both gates functions of one wire, which their readers absorb. The maintainer proved this in Lean on 2026-11-28 and `lake comparator --paranoid` accepted the proof. The maintainer published the proof on 2026-11-29, in reference/proofs/ of this repository. The problem stays open here until an answer to it has been judged."
 
 [source]
 id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"

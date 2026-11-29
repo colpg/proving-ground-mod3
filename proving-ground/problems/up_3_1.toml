@@ -6,7 +6,7 @@ level = "warm-up"
 places = 1
 uses = []
 fidelity = "unreviewed"
-note = "An answer gives the gate list and the wire to read; the kernel evaluates the circuit on all 8 inputs. A wire that does not exist reads false, and every gate counts. The maintainer holds a circuit of this size and has not published it."
+note = "An answer gives the gate list and the wire to read; the kernel evaluates the circuit on all 8 inputs. A wire that does not exist reads false, and every gate counts. The maintainer published a circuit of this size on 2026-11-29, in reference/ of this repository. The problem stays open here until an answer to it has been judged."
 
 [source]
 id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"

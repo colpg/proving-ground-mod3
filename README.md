@@ -62,11 +62,11 @@ goal's circuit model.
 
 Say this plainly, because the table above looks more settled than this repository is.
 
-- **`step` and `dual` are proved, and the proofs are held back.** When this goal was first
+- **`step` and `dual` are proved, and since 2026-11-29 the proofs are in [`reference/proofs/`](reference/).** When this goal was first
   published, at about 17:40 UTC on 2026-11-28, neither had a formal proof and both were offered
   to be proved or refuted. The maintainer proved both in Lean within two hours (157 and 828 lines,
   no dependency), and `lake comparator --paranoid` accepted each. They stay problems of this goal,
-  now of kind `prove`, so the proofs are not published. Their files have the SHA-256
+  now of kind `prove`. The proofs were held back at first; their files have the SHA-256
   `4f05f44b030d029cddbd100aea10a5bc10313e1bde8750583d8214520a3d462a` (`dual`) and
   `29a54e84cf153822be9916a9fbce806b131edd9c30e4a0b4ca2e5708d2520b73` (`step`). A first
   draft of `dual` was false: with one input, remainder 1 is the input itself and needs no gate,
@@ -78,10 +78,10 @@ Say this plainly, because the table above looks more settled than this repositor
   searches over tables, which does not depend on how a circuit names its wires, and a proof says
   the search misses no circuit. No `native_decide`. The larger search, for `low_3_1`, takes
   Lean's kernel about 8 seconds and 1.7 GB of memory, and the judge about a minute. The proofs
-  are held back like the lemmas'. Their
+  were held back at first like the lemmas', and are in `reference/proofs/` now. Their
   files have the SHA-256 `6ccb9ecd92544d149c9baad17c97a11fdb9a2f91485fc87ca8b6c6a38de81915` (`low_3_0`) and
   `f67d8929af8810052a032162b964974e0373c7ecee7982e0b3ffd78145700c5e` (`low_3_1`).
-- **So four exact values close from end to end with answers the maintainer holds**, each by its
+- **So four exact values close from end to end with the maintainer's answers**, each by its
   cuts: `exact_3_0`, `exact_3_1` and `exact_3_2` (3, 4 and 4 gates for three inputs), and
   `exact_4_2` (6 gates for four inputs, remainder 2), which needs `step` as well. None of the
   four is new: they are in Knuth's tables. What this adds is a proof the Lean kernel checks, in
@@ -102,9 +102,9 @@ Say this plainly, because the table above looks more settled than this repositor
   maintainer's machine. Four bad answers were
   tried as well and refused: a circuit with one table changed, a circuit one gate too large,
   an empty proof, and the proof of `low_3_1` with `native_decide` as its last step, which the
-  judge refused for its axiom. The circuits are not in this repository: the problems are here to be answered. The file that holds
-  them has the SHA-256 `de491189dc2591ac8442dd9f7caf435ee3bf963d4b0919ad9d8184fd2ee3aa09`, published so that it can
-  later be shown to have existed on this day. They were built by a small search of the
+  judge refused for its axiom. The circuits were held back at first, and since 2026-11-29 they are in
+  [`reference/witnesses.json`](reference/), the file whose SHA-256 was given here from the start:
+  `de491189dc2591ac8442dd9f7caf435ee3bf963d4b0919ad9d8184fd2ee3aa09`. They were built by a small search of the
   maintainer's own and are not copied from the sources above.
 
 ## Read this first
