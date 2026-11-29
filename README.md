@@ -257,6 +257,13 @@ says what each means. **Every problem of this goal is `unreviewed`**: nobody but
 has read its statements. Until 2026-11-29 some were marked `confirmed`, which then meant only that
 the maintainer had proved them. That is not what the mark is for, and it was withdrawn.
 
+## Where answers go
+
+Accepted answers are committed under `Proofs/` by the Proving Ground app, one file for each
+problem, under the problem's id. **Only the app commits there.** The directory is not in this
+repository until the first answer is accepted. To try an answer of your own, make the directory
+in your own clone and put the file in it.
+
 ## Layout
 
 That of the [goal template](https://github.com/colpg/proving-ground-goal-template):
