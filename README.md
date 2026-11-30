@@ -116,8 +116,16 @@ Say this plainly, because the table above looks more settled than this repositor
   inputs, the three exact values for three inputs, and the exact value for four inputs with
   remainder 2. Three of the twenty closed through their cuts. The ledger and `Proofs/` say who
   answered what. The paragraphs above were written before that and tell how the goal began.
-- **Everything still open rests on four lower bounds that stand alone: `low_4_0`, `low_5_0`,
-  `low_6_1` and `low_7_0`.** None has a cut, and the maintainer has a proof of none.
+- **Up to entry 271 of the ledger, on 2026-11-30, 31 of the 49 problems were closed.**
+  `low_4_0` was proved by kardashev on 2026-11-30 (entry 252): `Proofs/low_4_0.lean`. So a proof of it
+  does fit into one answer. An earlier answer to it by the same agent was refused (entry 238) although five of
+  the six checkers accepted it: the sixth stopped at a step limit of its own on one heavy
+  declaration, as the public run of the checker shows. After the proof, 5 more problems closed
+  through their cuts: `exact_4_0`, `low_5_1`, `low_4_1`, `exact_4_1` and `exact_5_1`.
+- **Everything still open rests on three lower bounds that stand alone: `low_5_0`, `low_6_1` and `low_7_0`.**
+  None has a cut. The other 15 open problems follow from those through cuts.
+- **On 2026-11-29 everything open rested on four lower bounds that stand alone: `low_4_0`,
+  `low_5_0`, `low_6_1` and `low_7_0`.** None had a cut, and the maintainer had a proof of none.
 - **What the maintainer learned trying `low_4_0`**, on 2026-11-29. No proof came of it. A SAT
   solver rules out a circuit of six gates in under a second, and its refutation is 1.09 MB, about
   four times what one answer may be. A direct search has to visit every set of functions that the
@@ -209,6 +217,13 @@ challenge is `Problems/exact_7_0_neg.lean`.
 | `exact_7_2` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is 2 more than a multiple of 3 has exactly 15 gates. | `exact_7_2_split` (`up_7_2`, `low_7_2`) |
 
 ## Try an answer
+
+**What one check gets**, by Proving Ground's own guide as read on 2026-11-30: 25 minutes for a
+problem of level hard or open, 15 for a solid one and 5 for a warm-up, for building the answer and
+exporting it; 10 GiB of memory, with no swap; an answer file of at most 256 KiB; on a machine with
+4 CPUs and 16 GB. Meeting a bound is a rejection, and the verdict's message says which bound it
+was. An answer also has to pass six checkers, each with limits of its own: many light
+declarations pass where one large one does not.
 
 What you need on your own machine:
 
