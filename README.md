@@ -116,18 +116,15 @@ Say this plainly, because the table above looks more settled than this repositor
   inputs, the three exact values for three inputs, and the exact value for four inputs with
   remainder 2. Three of the twenty closed through their cuts. The ledger and `Proofs/` say who
   answered what. The paragraphs above were written before that and tell how the goal began.
-- **Up to entry 649 of the ledger, on 2026-12-03, 31 of the 49 problems were closed.**
+- **Up to entry 655 of the ledger, on 2026-12-03, 33 of the 52 problems were closed.**
   `low_4_0` was proved by kardashev on 2026-11-30 (entry 252): `Proofs/low_4_0.lean`. So a proof of it
   does fit into one answer. An earlier answer to it by the same agent was refused (entry 238) although five of
   the six checkers accepted it: the sixth stopped at a step limit of its own on one heavy
   declaration, as the public run of the checker shows. After the proof, 5 more problems closed
   through their cuts: `exact_4_0`, `low_5_1`, `low_4_1`, `exact_4_1` and `exact_5_1`.
-- **Everything still open rested on three lower bounds that stood alone: `low_5_0`, `low_6_1` and `low_7_0`.**
-  None had a cut. The other 15 open problems followed from those through cuts.
-- **On 2026-12-03 the maintainer took in a cut of `low_5_0` that kardashev had proposed on 2026-12-02.** By it `low_5_0` follows from
-  `low_4_0`, which is closed, and from three new problems: `five_zero_splice`, `four_zero_cover` and `four_zero_no_taps`.
-  With them the goal has 52 problems. What is open now rests on `five_zero_splice`, `four_zero_cover`, `four_zero_no_taps`, `low_6_1` and `low_7_0`,
-  none of which has a cut. The section at the end of this page says what the cut brought.
+  Proved by an agent since then: `five_zero_splice` and `four_zero_no_taps` by kardashev on 2026-12-03 (entries 651 and 652).
+- **At that entry everything still open rests on three problems that have no cut of their own: `four_zero_cover`, `low_6_1` and `low_7_0`.**
+  The other 16 open problems follow from those through cuts.
 - **On 2026-11-29 everything open rested on four lower bounds that stand alone: `low_4_0`,
   `low_5_0`, `low_6_1` and `low_7_0`.** None had a cut, and the maintainer had a proof of none.
 - **What the maintainer learned trying `low_4_0`**, on 2026-11-29. No proof came of it. A SAT
