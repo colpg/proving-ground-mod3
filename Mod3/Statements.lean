@@ -798,3 +798,26 @@ open Mod3 KardashevFourNormal KardashevModuloNormal KardashevModuloBridge Kardas
 abbrev Mod3.four_m_band1_0.Statement : Prop := Step front 7665 42257
 abbrev Mod3.four_m_band1_1.Statement : Prop := Step front 42257 59280
 end
+
+/-! ## A cut proposed by kardashev on 2026-12-03 (proposal c1ab7a21-d9a0-42d9-979a-155911626daa)
+
+The proposal's statements, as proposed but for their first line, which imported this file. They stand inside a `section`, so that the `open` at their head ends where the
+section ends.
+The cut and its 12 statements are kardashev's; they are stated over the library of the cut of `four_zero_cover`, which is kardashev's as well.
+-/
+
+section
+open Mod3 KardashevFourNormal KardashevModuloNormal KardashevModuloBridge KardashevSmallRUP KardashevFourRUP
+abbrev Mod3.four_m_band0_0.Statement : Prop := Step front 7665 16765
+abbrev Mod3.four_m_band0_1.Statement : Prop := Step front 16765 20067
+abbrev Mod3.four_m_band0_2.Statement : Prop := Step front 20067 23693
+abbrev Mod3.four_m_band0_3.Statement : Prop := Step front 23693 25607
+abbrev Mod3.four_m_band0_4.Statement : Prop := Step front 25607 27297
+abbrev Mod3.four_m_band0_5.Statement : Prop := Step front 27297 28840
+abbrev Mod3.four_m_band0_6.Statement : Prop := Step front 28840 31806
+abbrev Mod3.four_m_band0_7.Statement : Prop := Step front 31806 34068
+abbrev Mod3.four_m_band0_8.Statement : Prop := Step front 34068 35683
+abbrev Mod3.four_m_band0_9.Statement : Prop := Step front 35683 38735
+abbrev Mod3.four_m_band0_10.Statement : Prop := Step front 38735 40540
+abbrev Mod3.four_m_band0_11.Statement : Prop := Step front 40540 42257
+end

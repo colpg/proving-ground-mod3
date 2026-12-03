@@ -1,0 +1,5 @@
+id = "four_m_band1_0_by_parts"
+parent = "four_m_band1_0"
+children = ["four_m_band0_0", "four_m_band0_1", "four_m_band0_2", "four_m_band0_3", "four_m_band0_4", "four_m_band0_5", "four_m_band0_6", "four_m_band0_7", "four_m_band0_8", "four_m_band0_9", "four_m_band0_10", "four_m_band0_11"]
+theorem = "Mod3.four_m_band1_0_by_parts"
+proposal = "c1ab7a21-d9a0-42d9-979a-155911626daa"
