@@ -1,0 +1,5 @@
+id = "low_5_0_by_four_splice"
+parent = "low_5_0"
+children = ["low_4_0", "five_zero_splice", "four_zero_cover", "four_zero_no_taps"]
+theorem = "Mod3.low_5_0_by_four_splice"
+proposal = "5512ee9a-4e75-48dd-986e-e8d56c0f8aef"
