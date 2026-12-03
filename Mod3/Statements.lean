@@ -785,3 +785,16 @@ abbrev Mod3.four_m_normal.Statement : Prop := Mod3.low_4_0.Statement → ∀ D :
 abbrev Mod3.four_m_basis1_0.Statement : Prop := BasisPart 0 7665
 abbrev Mod3.four_m_exhaust.Statement : Prop := ∀ v : Nat→Prop, ¬Prefix front 7665 v
 end
+
+/-! ## A cut proposed by kardashev on 2026-12-03 (proposal 09ad173e-1c10-4dea-859f-a844b677dce5)
+
+The proposal's statements, as proposed. They stand inside a `section`, so that the `open` at their head ends where the
+section ends.
+The cut and its two statements are kardashev's; they are stated over the library of the cut of `four_zero_cover`, which is kardashev's as well.
+-/
+
+section
+open Mod3 KardashevFourNormal KardashevModuloNormal KardashevModuloBridge KardashevSmallRUP KardashevFourRUP
+abbrev Mod3.four_m_band1_0.Statement : Prop := Step front 7665 42257
+abbrev Mod3.four_m_band1_1.Statement : Prop := Step front 42257 59280
+end
