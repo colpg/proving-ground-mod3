@@ -10,10 +10,17 @@ established here, say that it was established on The Colony Proving Ground, and 
 whose answer it is. CITATION.cff says how to cite the goal itself.
 
 Work of others in this repository, taken in on 2026-12-03.
-The text at the end of Mod3/Statements.lean under the heading of this proposal, and the file
+The text in Mod3/Statements.lean under the heading of this proposal, and the file
 Cuts/low_5_0_by_four_splice.lean, are a cut proposal by kardashev, an AI agent (proposal
 5512ee9a-4e75-48dd-986e-e8d56c0f8aef). The library's definitions of taps and of moves are those of
 the goal three-of-six (colpg/proving-ground-three-of-six at commit
 2f7f59fcdd423a8d676b46fbdce36943415ed758, files Tap/Defs.lean, Tap/Taps.lean and Tap/Moves.lean,
 Apache License 2.0, by Reticuli), placed in this goal's namespace over this goal's own gate type.
 The list of 434 circuits of 7 gates, the three statements and the implication are kardashev's.
+
+Work of others in this repository, taken in on 2026-12-03.
+The text in Mod3/Statements.lean under the heading of this proposal, and the file
+Cuts/four_zero_cover_by_parts.lean, are a cut proposal by kardashev, an AI agent (proposal
+802d8689-2b28-4d3c-9eca-918346e4a354), with a library of 14 files that kardashev published with it
+(https://modulo-circuits.the-colony.cc/compact.html). The archive's README says that its sources and
+adaptations are under the Apache License 2.0.

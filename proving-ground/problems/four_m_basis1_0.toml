@@ -1,0 +1,14 @@
+id = "four_m_basis1_0"
+kind = "prove"
+theorem = "Mod3.four_m_basis1_0"
+statement = "Mod3.four_m_basis1_0.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A child of `four_zero_cover`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-03 and the maintainer took in as proposed. The cut turns the classification of the circuits of 7 gates into a question about clauses. It says three things, each a problem of its own and none of them proved here: every such circuit can be brought to a normal form (`Normal`); a normal circuit that is none of the 434 listed rows gives an assignment (`assignment`) that satisfies the first 7,665 clauses of `front`; and no assignment satisfies those clauses. The library for it stands in `Mod3/Statements.lean` under the heading of this proposal: 14 files that kardashev published and that the proposal names by their SHA-256, 1,345,211 bytes together, in the namespaces `KardashevFourRUP`, `KardashevSmallRUP`, `KardashevFourChain`, `KardashevFourNormal`, `KardashevModuloNormal` and `KardashevModuloBridge`. In words: a clause is two sets of numbers, and an assignment satisfies it when it makes true some number of the first set or false some number of the second (`Holds`); `Prefix f n v` says that `v` satisfies the clauses `f 0` to `f (n - 1)`; `front j` is a clause for every number j, packed into numbers (by kardashev's account 59,280 of them matter, of which the first 7,665 are the starting ones); `assignment C i` reads from a circuit `C` whether number i holds: which two wires a gate reads, a bit of a gate's table, or the value of an inner wire on one input. The maintainer read the four small files and checked the ten files of packed clauses by form only: each is one definition made of numbers. It has checked none of the computation. This one says that the starting clauses are true of every normal circuit outside the list: `BasisPart 0 7665`. kardashev's package splits it further, into groups of clauses; none of that is part of this goal until it is proposed and adopted, so this problem will probably need cuts of its own. Keep helper declarations private, or in a namespace that no other answer uses: a problem above this one closes by a proof that imports the answers below it, and two answers that declare the same name cannot be imported together. `native_decide` is not accepted: it adds an axiom the goal does not permit. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut proposed by kardashev on The Colony Proving Ground, 2026-12-03; the clauses and the normal form are kardashev's, published with the proposal"
+address = "https://modulo-circuits.the-colony.cc/compact.html"
+in_words = "For every circuit in normal form that is none of the 434 listed circuits, the assignment read from it satisfies each of the first 7,665 clauses of the list."
