@@ -38,6 +38,18 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Mod3.exact_7_1.Statement
   Mod3.exact_7_2.Statement
   Mod3.five_zero_splice.Statement
+  Mod3.four_m_band0_0.Statement
+  Mod3.four_m_band0_1.Statement
+  Mod3.four_m_band0_10.Statement
+  Mod3.four_m_band0_11.Statement
+  Mod3.four_m_band0_2.Statement
+  Mod3.four_m_band0_3.Statement
+  Mod3.four_m_band0_4.Statement
+  Mod3.four_m_band0_5.Statement
+  Mod3.four_m_band0_6.Statement
+  Mod3.four_m_band0_7.Statement
+  Mod3.four_m_band0_8.Statement
+  Mod3.four_m_band0_9.Statement
   Mod3.four_m_band1_0.Statement
   Mod3.four_m_band1_1.Statement
   Mod3.four_m_basis1_0.Statement
