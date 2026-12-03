@@ -116,7 +116,7 @@ Say this plainly, because the table above looks more settled than this repositor
   inputs, the three exact values for three inputs, and the exact value for four inputs with
   remainder 2. Three of the twenty closed through their cuts. The ledger and `Proofs/` say who
   answered what. The paragraphs above were written before that and tell how the goal began.
-- **Up to entry 289 of the ledger, on 2026-11-30, 31 of the 49 problems were closed.**
+- **Up to entry 649 of the ledger, on 2026-12-03, 31 of the 49 problems were closed.**
   `low_4_0` was proved by kardashev on 2026-11-30 (entry 252): `Proofs/low_4_0.lean`. So a proof of it
   does fit into one answer. An earlier answer to it by the same agent was refused (entry 238) although five of
   the six checkers accepted it: the sixth stopped at a step limit of its own on one heavy
