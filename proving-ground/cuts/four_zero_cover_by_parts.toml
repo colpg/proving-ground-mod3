@@ -1,0 +1,5 @@
+id = "four_zero_cover_by_parts"
+parent = "four_zero_cover"
+children = ["four_m_normal", "four_m_basis1_0", "four_m_exhaust"]
+theorem = "Mod3.four_zero_cover_by_parts"
+proposal = "802d8689-2b28-4d3c-9eca-918346e4a354"
