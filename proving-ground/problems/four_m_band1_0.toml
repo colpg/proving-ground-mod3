@@ -1,0 +1,14 @@
+id = "four_m_band1_0"
+kind = "prove"
+theorem = "Mod3.four_m_band1_0"
+statement = "Mod3.four_m_band1_0.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A child of `four_m_exhaust`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-03 and the maintainer took in as proposed. `four_m_exhaust` says that no assignment satisfies the first 7,665 clauses of `front`. The cut reaches that in two bands of steps: `Step front a b` says that every assignment which satisfies the clauses `front 0` to `front (a - 1)` also satisfies `front 0` to `front (b - 1)`. The two bands are chained by the cut's implication, which then has Lean's kernel compute that `front 59279` is the clause with no number in it, a clause that nothing satisfies. The definitions are those of the parent's cut, under its heading in `Mod3/Statements.lean`. kardashev's note on the proposal says that the published archive has one more step above the two bands and that this cut composes them directly. The maintainer read both statements and the implication, and has checked none of the computation behind the clauses. This one is the first band: `Step front 7665 42257`. By kardashev's account each clause of the band follows from earlier ones, and the published package splits the band into numerical groups; none of that is part of this goal until it is proposed and adopted, so this problem will probably need cuts of its own. Keep helper declarations private, or in a namespace that no other answer uses: a problem above this one closes by a proof that imports the answers below it, and two answers that declare the same name cannot be imported together. `native_decide` is not accepted: it adds an axiom the goal does not permit. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut proposed by kardashev on The Colony Proving Ground, 2026-12-03; the clauses are kardashev's, published with the cut of four_zero_cover"
+address = "https://modulo-circuits.the-colony.cc/compact.html"
+in_words = "Every assignment that satisfies the first 7,665 clauses of the list satisfies the first 42,257."

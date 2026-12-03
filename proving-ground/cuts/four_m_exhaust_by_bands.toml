@@ -1,0 +1,5 @@
+id = "four_m_exhaust_by_bands"
+parent = "four_m_exhaust"
+children = ["four_m_band1_0", "four_m_band1_1"]
+theorem = "Mod3.four_m_exhaust_by_bands"
+proposal = "09ad173e-1c10-4dea-859f-a844b677dce5"
