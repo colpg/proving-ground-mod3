@@ -54,11 +54,16 @@ result, gives `low_6_2`, `low_7_2`, `mid_7_0` and `mid_7_1`. `low_7_0` is the op
 `low_7_1` is the same question by `dual`.
 
 **So if the October 2026 result holds, seven inputs with remainder 2 take exactly 15 gates, and
-with remainder 0 or 1 they take 15 or 16.** The maintainer did not find either conclusion in what
-was read of the sources above (Knuth's answer, the abstract of the 2022 paper, the README of the
-six-input result). They may well be known. Since `step` and `dual` are now proved, the two
-conclusions rest on that one result, which nobody has reviewed, and on carrying it over to this
-goal's circuit model.
+with remainder 0 or 1 they take 15 or 16.** The authors of the six-input result have both
+conclusions as Lean theorems of their own: from that result's hypotheses, in its circuit model,
+with their own proof of the step, and with a lower bound of 2n + 1 gates for every n from 7 on.
+See [the section "Seven inputs" of their README](https://github.com/wevial/mod3-6-circuit-size#seven-inputs).
+That section was published on 2026-12-05, and it says that its Lean files are from 2026-11-21 in a
+repository that was not public. Each work was done without sight of the other: the authors say so
+of theirs, and what the maintainer had read when this goal was published on 2026-11-28 (Knuth's
+answer, the abstract of the 2022 paper, their README as it then stood) had neither conclusion.
+The two agree. Since `step` and `dual` are proved here, the two conclusions rest on that one
+result, which has not been reviewed, and on carrying it over to this goal's circuit model.
 
 ## What is not known here
 
@@ -97,6 +102,22 @@ Say this plainly, because the table above looks more settled than this repositor
   by nothing, and no proof.
 - **The October 2026 result is stated for a slightly different model** (its output is the last
   gate, and a circuit has at least one gate). Carrying it over to this one is part of `low_6_1`.
+  Its authors sketch the carry-over in [issue 7](https://github.com/colpg/proving-ground-mod3/issues/7): a circuit read at an earlier gate is a
+  shorter circuit read at its last gate, and one read at an input or at a wire that does not exist
+  computes an input or a constant, which this function is not. They also say why their theorem
+  cannot close `low_6_1` here: its hypotheses are that 13,439 formulas are unsatisfiable, and this
+  judge accepts a proof only when the Lean kernel checks all of it.
+- **An independent list agrees with the base list of the cut of `low_5_0`.** This is a report by
+  the authors of the six-input result, in [issue 7](https://github.com/colpg/proving-ground-mod3/issues/7) on 2026-12-05, and the maintainer has
+  not repeated it. Their own SAT encoding lists 456 circuits of 7 gates for remainder 0 on four
+  inputs. Under the moves of `Reach`, those and kardashev's 434 fall into the same 83 classes,
+  with none on one side only. Neither list is proved complete and theirs rests on a solver, so
+  this is evidence for `four_zero_cover` and no proof of it.
+- **What the same method would cost for `low_7_0`**, by the same report: every 13-gate circuit
+  for remainder 2 on six inputs would have to be listed, which the authors estimate at about
+  16,000 processor-hours. They ran the method from five inputs to six, where listing the circuits
+  cost about 270 times what refuting one gate fewer did. These numbers are unpublished and rest
+  on a solver.
 - **What was checked:** the fifteen circuits the maintainer holds, the two lemmas, the two
   three-input lower bounds, the six closing proofs that follow from those, and the 26 cut
   implications in `Cuts/`, 51 files in all, were each accepted by
