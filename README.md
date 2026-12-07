@@ -101,15 +101,19 @@ Say this plainly, because the table above looks more settled than this repositor
   solver reports no smaller circuit in any of the three cases. That is a solver's word, checked
   by nothing, and no proof.
 - **The October 2026 result is stated for a slightly different model** (its output is the last
-  gate, and a circuit has at least one gate). Carrying it over to this one is part of `low_6_1`.
-  Its authors sketch the carry-over in [issue 7](https://github.com/colpg/proving-ground-mod3/issues/7): a circuit read at an earlier gate is a
-  shorter circuit read at its last gate, and one read at an input or at a wire that does not exist
-  computes an input or a constant, which this function is not. They also say why their theorem
-  cannot close `low_6_1` here: its hypotheses are that 13,439 formulas are unsatisfiable, and this
-  judge accepts a proof only when the Lean kernel checks all of it.
+  gate, and a circuit has at least one gate). **Its authors have carried it over to this one**
+  ([issue 7](https://github.com/colpg/proving-ground-mod3/issues/7), 2026-12-07): their theorem [`ProvingGround.low_6_1_direct`](https://github.com/wevial/mod3-6-circuit-size/blob/7706309a64d06578b4d5825705b6a692208f934d/lean/Garden/ProvingGround.lean)
+  has the statement of `low_6_1` as its conclusion and the hypotheses of their six-input theorem,
+  and nothing else. The maintainer compared that file with this goal's: its copy of `Mod3/Defs.lean`
+  from `namespace Mod3` to `end Mod3`, and its copy of the statement, are the goal's text byte for
+  byte at commit 12fc2a1. The maintainer did not build their proof. `low_6_1` therefore carries the
+  mark `checked_outside_judge`, which closes nothing: the hypotheses are that 13,439 formulas are
+  unsatisfiable, each checked outside Lean's kernel, and this judge accepts a proof only when the
+  kernel checks all of it. The problem stays open for an answer here. The mark is about the text
+  at 12fc2a1: if `Mod3/Defs.lean` changes, their theorem is about the old text.
 - **An independent list agrees with the base list of the cut of `low_5_0`.** This is a report by
-  the authors of the six-input result, in [issue 7](https://github.com/colpg/proving-ground-mod3/issues/7) on 2026-12-05, and the maintainer has
-  not repeated it. Their own SAT encoding lists 456 circuits of 7 gates for remainder 0 on four
+  the authors of the six-input result, in [issue 7](https://github.com/colpg/proving-ground-mod3/issues/7) on 2026-12-05. Their script and their list are [in their repository](https://github.com/wevial/mod3-6-circuit-size/blob/7706309a64d06578b4d5825705b6a692208f934d/crosscheck/xcheck_kardashev.py); on 2026-12-07 the
+  maintainer ran that script on this goal's `Mod3/Statements.lean` and got their output, line for line. Their own SAT encoding lists 456 circuits of 7 gates for remainder 0 on four
   inputs. Under the moves of `Reach`, those and kardashev's 434 fall into the same 83 classes,
   with none on one side only. Neither list is proved complete and theirs rests on a solver, so
   this is evidence for `four_zero_cover` and no proof of it.

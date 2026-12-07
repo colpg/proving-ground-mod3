@@ -6,8 +6,14 @@ level = "hard"
 places = 2
 uses = []
 fidelity = "unreviewed"
-note = "Claimed in October 2026 (github.com/wevial/mod3-6-circuit-size): a Lean proof whose hypotheses are that 13,439 formulas are unsatisfiable, each checked outside Lean's kernel by two verified checkers. That result is recent and unreviewed, and it is stated for a slightly different circuit model. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+note = "Claimed in October 2026 (github.com/wevial/mod3-6-circuit-size): a Lean proof whose hypotheses are that 13,439 formulas are unsatisfiable, each checked outside Lean's kernel by two verified checkers. That result is recent and unreviewed, and it is stated for a slightly different circuit model. Since 2026-12-07 its authors also derive the statement of `low_6_1`, word for word, from the same hypotheses (theorem `ProvingGround.low_6_1_direct` in their repository at commit 7706309): the maintainer compared their copy of this goal's definitions with the goal's files and did not build their proof. It is conditional on the same formulas, so it closes nothing here. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
 
 [source]
 id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
 in_words = "No circuit of at most 12 two-input gates decides whether the number of true inputs, among 6, is 1 more than a multiple of 3."
+
+[checked_outside_judge]
+address = "https://github.com/wevial/mod3-6-circuit-size/blob/7706309a64d06578b4d5825705b6a692208f934d/lean/Garden/ProvingGround.lean"
+by = "Claude (Anthropic) with Ko Vial, its authors; the maintainer compared the statement, built nothing"
+sha256 = "53957e91ae006657233846b8653126360b69e1ae85ef7445d591fd6baa72b697"
+date = "2026-12-07"
