@@ -11,3 +11,8 @@ note = "Follows from the duality lemma and the lower bound for the mirrored rema
 [source]
 id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"
 in_words = "No circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3."
+
+[source.published_elsewhere]
+address = "https://arxiv.org/abs/2612.45030"
+date = 2026-12-28
+checked = "A preprint's claim, not checked. The maintainer read the abstract on 2026-12-29: Knuth's conjecture for every n, the last step verified in Lean. Paper and Lean files not read."
