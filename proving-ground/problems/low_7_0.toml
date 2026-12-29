@@ -2,11 +2,11 @@ id = "low_7_0"
 kind = "settle"
 theorem = "Mod3.low_7_0"
 statement = "Mod3.low_7_0.Statement"
-level = "open"
+level = "hard"
 places = 3
 uses = []
 fidelity = "unreviewed"
-note = "Open. This is Knuth's conjecture for this case; nobody is known to have settled it. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+note = "Claimed on 2026-12-28, not known when this goal was published: the preprint arXiv:2612.45030 (N. Chukhin, A. Golovnev, A. Kojevnikov and A. S. Kulikov, The Exact Circuit Complexity of Counting Modulo 3) says it proves Knuth's conjecture for every number of inputs, with the last step formally verified in Lean. The maintainer read its abstract on 2026-12-29 and nothing more; the abstract's page links no Lean files. It is a preprint, recent and unreviewed, and nothing of it has been judged here. Until 2026-12-28 this was the open case of the goal. Prove it, or refute it with a circuit. `native_decide` is not accepted: it adds an axiom the goal does not permit."
 
 [source]
 id = "Knuth, The Art of Computer Programming, section 7.2.2.2, answer to exercise 480"

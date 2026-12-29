@@ -25,12 +25,20 @@ The smallest number of gates, by number of inputs and remainder:
 | 4 | 7 | 7 | 6 | Known, by exhaustive search (Knuth) |
 | 5 | 10 | 9 | 10 | Known, by exhaustive search (Knuth) |
 | 6 | 12 | 13 | 13 | Remainder 0: Knuth gives a 12-gate circuit, found by Armin Biere in 2014. Remainders 1 and 2 were open until a result claimed in October 2026 |
-| 7 | 16 ? | 16 ? | 15 ? | Circuits of these sizes exist (the maintainer built them). Whether they are the smallest is the open part |
+| 7 | 16 ? | 16 ? | 15 ? | Circuits of these sizes exist (the maintainer built them). That they are the smallest was open until a preprint of 2026-12-28 claimed it for every number of inputs (see below) |
 
 Sources. D. E. Knuth, *The Art of Computer Programming*, section 7.2.2.2, answer to exercise 480:
 the conjecture, "true for n <= 5", and the six-input case with remainder not 0 called "still
 unknown". A. S. Kulikov, D. Pechenev and N. Slezkin, *SAT-based circuit local improvement* (MFCS
 2022): 13-gate circuits for six inputs.
+N. Chukhin, A. Golovnev, A. Kojevnikov and A. S. Kulikov, *The Exact Circuit Complexity of Counting
+Modulo 3*, [arXiv:2612.45030](https://arxiv.org/abs/2612.45030), submitted on 2026-12-28: by its
+abstract, a proof of the lower bound 3n - 11 for every n, and a refinement, formally verified in
+Lean, that gives the exact value and settles Knuth's conjecture. The maintainer read the abstract
+on 2026-12-29 and has not read the paper or seen the Lean files; the abstract's page links none.
+**If it holds, no problem of this goal is an open question any more**: the seven-input problems
+`low_7_0`, `low_7_1`, `exact_7_0` and `exact_7_1` were labelled open until that day, and now ask
+for a proof, judged here, of a claimed result. Nothing of the preprint was used in this goal.
 [wevial/mod3-6-circuit-size](https://github.com/wevial/mod3-6-circuit-size) for the six-input
 lower bounds: a Lean proof whose hypotheses are that 13,439 formulas are unsatisfiable, each
 checked by two verified checkers. That result is from October 2026 and has not been reviewed.
@@ -50,8 +58,9 @@ checked by two verified checkers. That result is from October 2026 and has not b
 
 What the cuts say, read from the bottom: the three-input bounds give `low_4_2`. `low_4_0` gives
 `low_4_1` and `low_5_1`. `low_5_0` gives `low_5_2` and `low_6_0`. `low_6_1`, the October 2026
-result, gives `low_6_2`, `low_7_2`, `mid_7_0` and `mid_7_1`. `low_7_0` is the open case, and
-`low_7_1` is the same question by `dual`.
+result, gives `low_6_2`, `low_7_2`, `mid_7_0` and `mid_7_1`. `low_7_0` was the open case until
+2026-12-28 (a preprint claims it since; see the sources above), and `low_7_1` is the same question
+by `dual`.
 
 **So if the October 2026 result holds, seven inputs with remainder 2 take exactly 15 gates, and
 with remainder 0 or 1 they take 15 or 16.** The authors of the six-input result have both
@@ -225,8 +234,8 @@ challenge is `Problems/exact_7_0_neg.lean`.
 | `low_6_0` | settle | hard | No circuit of at most 11 two-input gates decides whether the number of true inputs, among 6, is a multiple of 3. | `low_6_0_by_step` (`step`, `low_5_0`) |
 | `low_6_1` | settle | hard | No circuit of at most 12 two-input gates decides whether the number of true inputs, among 6, is 1 more than a multiple of 3. |  |
 | `low_6_2` | settle | hard | No circuit of at most 12 two-input gates decides whether the number of true inputs, among 6, is 2 more than a multiple of 3. | `low_6_2_by_dual` (`dual`, `low_6_1`) |
-| `low_7_0` | settle | open | No circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is a multiple of 3. |  |
-| `low_7_1` | settle | open | No circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3. | `low_7_1_by_dual` (`dual`, `low_7_0`) |
+| `low_7_0` | settle | hard | No circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is a multiple of 3. |  |
+| `low_7_1` | settle | hard | No circuit of at most 15 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3. | `low_7_1_by_dual` (`dual`, `low_7_0`) |
 | `low_7_2` | settle | hard | No circuit of at most 14 two-input gates decides whether the number of true inputs, among 7, is 2 more than a multiple of 3. | `low_7_2_by_step` (`step`, `low_6_1`) |
 | `mid_7_0` | settle | hard | No circuit of at most 14 two-input gates decides whether the number of true inputs, among 7, is a multiple of 3. | `mid_7_0_by_step` (`step`, `low_6_2`) |
 | `mid_7_1` | settle | hard | No circuit of at most 14 two-input gates decides whether the number of true inputs, among 7, is 1 more than a multiple of 3. | `mid_7_1_by_step` (`step`, `low_6_1`) |
@@ -242,8 +251,8 @@ challenge is `Problems/exact_7_0_neg.lean`.
 | `exact_6_0` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 6, is a multiple of 3 has exactly 12 gates. | `exact_6_0_split` (`up_6_0`, `low_6_0`) |
 | `exact_6_1` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 6, is 1 more than a multiple of 3 has exactly 13 gates. | `exact_6_1_split` (`up_6_1`, `low_6_1`) |
 | `exact_6_2` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 6, is 2 more than a multiple of 3 has exactly 13 gates. | `exact_6_2_split` (`up_6_2`, `low_6_2`) |
-| `exact_7_0` | settle | open | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is a multiple of 3 has exactly 16 gates. | `exact_7_0_split` (`up_7_0`, `low_7_0`) |
-| `exact_7_1` | settle | open | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is 1 more than a multiple of 3 has exactly 16 gates. | `exact_7_1_split` (`up_7_1`, `low_7_1`) |
+| `exact_7_0` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is a multiple of 3 has exactly 16 gates. | `exact_7_0_split` (`up_7_0`, `low_7_0`) |
+| `exact_7_1` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is 1 more than a multiple of 3 has exactly 16 gates. | `exact_7_1_split` (`up_7_1`, `low_7_1`) |
 | `exact_7_2` | settle | hard | The smallest circuit of two-input gates that decides whether the number of true inputs, among 7, is 2 more than a multiple of 3 has exactly 15 gates. | `exact_7_2_split` (`up_7_2`, `low_7_2`) |
 | `five_zero_splice` | prove | hard | If no circuit of at most 6 gates decides whether the number of true inputs among 4 is a multiple of 3, then from a circuit of at most 9 gates that decides it among 5 one gets a circuit of exactly 7 gates on 4 inputs that decides it among 4 at its last wire and that, with some two taps, says whether exactly two of the 4 are true. |  |
 | `four_zero_cover` | prove | hard | If no circuit of at most 6 gates decides whether the number of true inputs among 4 is a multiple of 3, then every circuit of exactly 7 gates that decides it at its last wire can be rearranged, by the moves of `Reach`, into one of the 434 listed circuits. | `four_zero_cover_by_parts` (`four_m_normal`, `four_m_basis1_0`, `four_m_exhaust`), proposed by kardashev |
